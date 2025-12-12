@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SVU — CMS & ED Portal (Batch 2023)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="logo">SVU</div>
+          <div class="brand-text">
+            <div class="title">Shri Venkateshwara University</div>
+            <div class="subtitle">CMS &amp; ED — Student Portal (Batch 2023)</div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <input id="searchInput" class="input search" placeholder="Search notices — title, tag, or text" aria-label="Search notices" />
+          <button id="openNoticeBtn" class="btn ghost">New Notice</button>
+          <div id="adminStatus" class="admin-status">Admin: <span>Logged out</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="left">
+        <div class="card card-hero">
+          <div class="card-head">
+            <h2>Notices</h2>
+            <div id="countInfo" class="muted">Loading…</div>
+          </div>
+
+          <div id="noticesList" class="feed"></div>
+        </div>
+
+        <div class="card">
+          <h3>Guidelines</h3>
+          <ul class="muted small-list">
+            <li>All official university notifications will appear here.</li>
+            <li>Please register with your enrollment number for verification.</li>
+            <li>Data is currently stored in the browser. Ask admin to export CSV for records.</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="card">
+          <h3>Student Registration</h3>
+          <form id="regForm" class="form">
+            <label class="label">Full name <span class="req">*</span>
+              <input id="name" class="input" required />
+            </label>
+
+            <label class="label">Enrollment number <span class="req">*</span>
+              <input id="enroll" class="input" required />
+            </label>
+
+            <div class="form-row">
+              <label class="label">DOB
+                <input id="dob" type="date" class="input" />
+              </label>
+              <label class="label">Semester
+                <select id="sem" class="input">
+                  <option value="">Select</option>
+                  <option>1</option><option>2</option><option>3</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="label">Mobile
+              <input id="phone" class="input" placeholder="10 digits" />
+            </label>
+
+            <label class="label">Email (optional)
+              <input id="email" class="input" type="email" />
+            </label>
+
+            <label class="label">Address (optional)
+              <textarea id="addr" class="input" rows="2"></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Register</button>
+              <div id="regMsg" class="msg"></div>
+            </div>
+            <div class="muted tiny">After registration, admin will verify entries for official use.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Admin</h3>
+          <div class="admin-block">
+            <input id="adminPass" class="input" type="password" placeholder="Admin password" />
+            <div class="admin-buttons">
+              <button id="adminLoginBtn" class="btn secondary">Login</button>
+              <button id="addNoticeBtn" class="btn ghost" style="display:none">Add Notice</button>
+            </div>
+           
+
+            <div id="adminControls" style="display:none;margin-top:12px">
+              <button id="exportBtn" class="btn primary full">Export Students (CSV)</button>
+              <div class="students-table-wrap">
+                <table class="table">
+                  <thead><tr><th>Name</th><th>Enroll</th><th>Sem</th></tr></thead>
+                  <tbody id="studentsTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card muted-box">
+          <h4>Notes</h4>
+          <p class="muted small">This is a static client-side portal (localStorage). To centralize across all users, integrate a backend (API + DB).</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      © <span id="year"></span> Shri Venkateshwara University — CMS &amp; ED
+    </footer>
+  </div>
+
+  <!-- Modal root -->
+  <div id="modalRoot" class="modal-root" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
